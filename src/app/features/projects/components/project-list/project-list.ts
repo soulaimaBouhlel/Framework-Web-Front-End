@@ -16,7 +16,10 @@ import { ProjectCard } from '../project-card/project-card';
 export class ProjectList implements OnInit {
   private projectService = inject(ProjectService);
   private userService = inject(UserService);
-
+  protected readonly loading = computed(() => this.projectService.loading() || this.userService.loading());
+  protected readonly errors = computed(() =>
+    [this.projectService.error(), this.userService.error()].filter(message => message !== null)
+  );
   // TP4 Partie 4.1 — l'état des projets vit ici, dans un Signal
   projects = signal<Project[]>([]);
   // TP4 Partie 5.3 / 5.4 — utilisateurs récupérés UNE fois, puis transmis aux enfants
@@ -35,7 +38,9 @@ export class ProjectList implements OnInit {
   });
 
   ngOnInit(): void {
-    // TP4 Partie 5.1 — même récupération RxJS qu'avant
+    console.log(`[ProjectList] ProjectService id = ${this.projectService.id}`);
+    console.log(`[ProjectList] UserService id = ${this.userService.id}`);
+
     this.projectService.getProjects().subscribe(projects => this.projects.set(projects));
     this.userService.getUsers().subscribe(users => this.users.set(users));
   }

@@ -15,7 +15,13 @@
             }
         </div>
     </div>
-
+  <!-- Partie 2 Q7 : chargement et erreurs -->
+  @if (loading()) {
+    <p class="rounded bg-blue-50 text-blue-800 px-3 py-2 text-sm animate-pulse">Chargement des données…</p>
+  }
+  @for (message of errors(); track message) {
+    <p class="rounded bg-red-50 text-red-800 border border-red-200 px-3 py-2 text-sm">⚠ {{ message }}</p>
+  }
     @if (selectedProject(); as selected) {
     <p class="rounded bg-indigo-50 text-indigo-800 px-3 py-2 text-sm">
         Projet sélectionné : <strong>{{ selected.name }}</strong>

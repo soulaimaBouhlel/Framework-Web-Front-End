@@ -1,7 +1,13 @@
 <div class="max-w-5xl mx-auto p-6 space-y-4">
     <input type="text" placeholder="Rechercher un utilisateur..." [ngModel]="searchTerm()"
         (ngModelChange)="searchTerm.set($event)" class="w-full border rounded px-3 py-2" />
-
+  <!-- Partie 2 Q7 : chargement et erreurs -->
+  @if (loading()) {
+    <p class="rounded bg-blue-50 text-blue-800 px-3 py-2 text-sm animate-pulse">Chargement des données…</p>
+  }
+  @for (message of errors(); track message) {
+    <p class="rounded bg-red-50 text-red-800 border border-red-200 px-3 py-2 text-sm">⚠ {{ message }}</p>
+  }
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         @for (user of filteredUsers(); track user.id) {
         <app-user-card [user]="user" [projects]="projects()" />

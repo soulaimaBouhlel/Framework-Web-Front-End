@@ -1,4 +1,3 @@
-import { Component, computed, input, output } from '@angular/core';
 import {
   CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, NgStyle, PercentPipe, SlicePipe, UpperCasePipe,
 } from '@angular/common';
@@ -10,7 +9,8 @@ import { User } from '../../../users/models/user.model';
 import { TaskList } from '../task-list/task-list';
 import { HighlightDirective } from '../../../../shared/directives/highlight.directive';
 import { TaskStatusBadge } from '../../../../shared/components/task-status-badge/task-status-badge';
-
+import { Component, computed, inject, input, output } from '@angular/core';
+import { FavoritesService } from '../../../../core/services/favorites.service';
 @Component({
   selector: 'app-project-card',
   imports: [
@@ -24,6 +24,9 @@ import { TaskStatusBadge } from '../../../../shared/components/task-status-badge
   styleUrl: './project-card.css',
 })
 export class ProjectCard {
+  protected readonly favorites = inject(FavoritesService);
+
+
   project = input.required<Project>();
   selected = input(false);   // vrai si cette carte est le projet sélectionné
   users = input<User[]>([]);   // TP4 Partie 5 : transmis tel quel à TaskList
